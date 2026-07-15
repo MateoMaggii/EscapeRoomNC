@@ -1,0 +1,76 @@
+---
+// Pricing.astro
+---
+
+<section id="tarifas" class="py-24 bg-zinc-950 relative border-t border-zinc-900 z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight mb-4 glitch-hover">
+        Tarifas por <span class="text-brand">Experiencia</span>
+      </h2>
+      <p class="text-zinc-400 text-lg max-w-2xl mx-auto">
+        Elige tu equipo. Cuantos más integrantes lo conformen, más accesible será la misión.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+      
+      <!-- Opción 1 -->
+      <div class="group bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-brand transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(241,112,33,0.1)] flex flex-col h-full relative overflow-hidden">
+        <h3 class="text-2xl font-display font-semibold text-white mb-2">2 personas</h3>
+        <p class="text-zinc-500 text-sm mb-8">Ideal para parejas o dúos de amigos</p>
+        
+        <div class="mb-10 font-display font-bold text-white flex items-start">
+          <span class="text-3xl text-brand mr-1 mt-1">$</span>
+          <span class="text-5xl tracking-tight">20.000</span>
+          <span class="text-lg text-zinc-500 ml-2 mt-4 font-body font-normal">c/u</span>
+        </div>
+        
+        <a href="#reservar" class="mt-auto w-full inline-flex items-center justify-center px-6 py-4 border border-zinc-700 text-base font-bold rounded-xl text-zinc-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-600 transition-colors duration-300 focus:outline-none">
+          Reservar Turno
+        </a>
+      </div>
+
+      <!-- Opción 2 -->
+      <div class="group bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-brand transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(241,112,33,0.1)] flex flex-col h-full relative overflow-hidden">
+        <h3 class="text-2xl font-display font-semibold text-white mb-2">3 o 4 personas</h3>
+        <p class="text-zinc-500 text-sm mb-8">Perfecto para grupos pequeños y familias</p>
+        
+        <div class="mb-10 font-display font-bold text-white flex items-start">
+          <span class="text-3xl text-brand mr-1 mt-1">$</span>
+          <span class="text-5xl tracking-tight">18.000</span>
+          <span class="text-lg text-zinc-500 ml-2 mt-4 font-body font-normal">c/u</span>
+        </div>
+        
+        <a href="#reservar" class="mt-auto w-full inline-flex items-center justify-center px-6 py-4 border border-zinc-700 text-base font-bold rounded-xl text-zinc-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-600 transition-colors duration-300 focus:outline-none">
+          Reservar Turno
+        </a>
+      </div>
+
+      <!-- Opción 3 (Destacada) -->
+      <div class="group bg-zinc-900 border-2 border-brand rounded-3xl p-8 transition-all duration-300 hover:-translate-y-2 shadow-[0_0_30px_rgba(241,112,33,0.15)] hover:shadow-[0_0_40px_rgba(241,112,33,0.25)] flex flex-col relative h-full overflow-hidden">
+        <!-- Glow interno sutil -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand/10 to-transparent pointer-events-none"></div>
+        
+        <!-- Etiqueta destacada -->
+        <div class="absolute top-0 right-0 bg-brand text-white text-[10px] sm:text-xs font-bold px-4 py-1.5 rounded-bl-2xl uppercase tracking-widest z-10">
+          Escuadrón Completo
+        </div>
+        
+        <h3 class="text-2xl font-display font-semibold text-white mb-2 relative z-10">5 a 8 personas</h3>
+        <p class="text-zinc-300 text-sm mb-8 relative z-10">La mejor experiencia para grupos grandes y trabajo en equipo</p>
+        
+        <div class="mb-10 font-display font-bold text-white flex items-start relative z-10">
+          <span class="text-3xl text-brand mr-1 mt-1">$</span>
+          <span class="text-5xl tracking-tight text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">16.000</span>
+          <span class="text-lg text-zinc-400 ml-2 mt-4 font-body font-normal">c/u</span>
+        </div>
+        
+        <a href="#reservar" class="mt-auto relative z-10 w-full inline-flex items-center justify-center px-6 py-4 bg-transparent border-2 border-brand text-brand text-base font-bold rounded-xl hover:bg-brand hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand focus:ring-offset-zinc-900">
+          Reservar Turno
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

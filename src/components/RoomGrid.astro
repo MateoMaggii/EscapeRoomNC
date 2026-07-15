@@ -1,0 +1,103 @@
+---
+import RoomCard from './RoomCard.astro';
+
+const rooms = [
+  {
+    title: 'El Refugio de la Montaña',
+    description: 'Mientras hacen una excursión, una tormenta de nieve los sorprende. A lo lejos ven las luces de un refugio...',
+    difficulty: 'Media',
+    players: '2 a 6',
+    suspense: 'Nivel 0, 1 y 2',
+    image: '/images/rooms/refugio.jpg',
+    squareImage: '/images/rooms/refugio-cuadrado.png'
+  },
+  {
+    title: 'El Laboratorio del Dr. Boeira',
+    description: 'En 1978, el Dr. Boeira abandonó su laboratorio. Tienen una hora antes de que un gas nocivo los intoxique.',
+    difficulty: 'Fácil/Media',
+    players: '2 a 6',
+    image: '/images/rooms/laboratorio.jpg',
+    squareImage: '/images/rooms/laboratorio-cuadrado.png'
+  },
+  {
+    title: 'El Increíble Robo al Banco',
+    description: "Infriltrense en la bóveda de Lennon Tusk. Lingotes de oro y una 'minería' de Bitcoin los esperan.",
+    difficulty: 'Difícil',
+    players: '2 a 6',
+    image: '/images/rooms/banco.jpg',
+    squareImage: '/images/rooms/robo-cuadrado.png'
+  },
+  {
+    title: 'Mundo Blanco',
+    description: 'Te despertás y TODO es blanco. Sin colores, sin contrastes. Solo hay que descubrir la puerta al mundo real.',
+    difficulty: 'Media',
+    players: '2 a 5',
+    image: '/images/rooms/mundo-blanco.jpg',
+    squareImage: '/images/rooms/mundo-blaco-cuadrado.png'
+  },
+  {
+    title: 'SWAT',
+    description: "Son un equipo de élite. Deben ingresar a la casa de 'Los Leggia' y desactivar un maletín con una bomba en 60 minutos.",
+    difficulty: 'Alta',
+    players: '3 a 6',
+    image: '/images/rooms/swat.jpg',
+    squareImage: '/images/rooms/swat-cuadrado.png'
+  },
+  {
+    title: 'Welcome to Las Vegas',
+    description: 'Vacaciones y un plan para estafar al casino. Todo sale mal y la seguridad los detecta.',
+    difficulty: 'Media/Alta',
+    players: '2 a 6',
+    image: '/images/rooms/las-vegas.jpg',
+    squareImage: '/images/rooms/las-vegas-cuadrado.png'
+  }
+];
+
+const row1 = rooms.slice(0, 3);
+const row2 = rooms.slice(3, 6);
+---
+
+<section id="salas" class="py-24 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight mb-4 glitch-hover">
+        Nuestras <span class="text-brand">Salas</span>
+      </h2>
+      <p class="text-zinc-400 text-lg max-w-2xl mx-auto">
+        6 experiencias únicas diseñadas para desafiar tus sentidos. Elige tu aventura.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <!-- Fila 1 -->
+      <div class="flex flex-col lg:flex-row h-auto lg:h-[380px] gap-6 w-full">
+        {row1.map(room => (
+          <RoomCard 
+            title={room.title}
+            description={room.description}
+            difficulty={room.difficulty}
+            players={room.players}
+            suspense={room.suspense}
+            image={room.image}
+            squareImage={room.squareImage}
+          />
+        ))}
+      </div>
+      
+      <!-- Fila 2 -->
+      <div class="flex flex-col lg:flex-row h-auto lg:h-[380px] gap-6 w-full">
+        {row2.map(room => (
+          <RoomCard 
+            title={room.title}
+            description={room.description}
+            difficulty={room.difficulty}
+            players={room.players}
+            suspense={room.suspense}
+            image={room.image}
+            squareImage={room.squareImage}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

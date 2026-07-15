@@ -1,0 +1,107 @@
+---
+const faqs = [
+  {
+    question: '¿Cuál es la edad mínima?',
+    answer: `Nuestra experiencia nos ha demostrado que los niños de 6/7 años o más disfrutan mucho del juego y se sienten parte del equipo. Han asistido familias con niños aún más pequeños, debido a que no hay nada que resulte peligroso para ellos. Recomendamos elegir “El Laboratorio del Dr. Boeiro” como primera experiencia y para familias, ya que los acertijos se adaptan a todas las edades. No hay una edad mínima para jugar siempre y cuando al menos participe un adulto. En el caso de que quiera participar un grupo integrado exclusivamente por niños deberán ser mayores de 10 años.`
+  },
+  {
+    question: "¿Qué quiere decir 'nivel de suspenso' en El Refugio?",
+    answer: `El Refugio de la montaña es una habitación que tiene como opción jugar con "sustos". Para que el equipo pueda elegir esta opción todos los participantes deberán ser mayores de 13 años, de lo contrario se prescindirá del "suspenso": esto no afectará los desafíos ni el nivel de dificultad del cuarto. También se aplicará el nivel 0 de suspenso para personas con problemas cardíacos, embarazadas, niños menores de 13 años y gente a la que no les gusta el "miedo". El nivel 1 de suspenso es para chicos de 13-14 años y personas que quieran algunos sustos no tan intensos. Si querés jugar el refugio con toda la adrenalina, recomendamos elegir el nivel 2.`
+  },
+  {
+    question: '¿Tenemos que llevar algo?',
+    answer: "Solo anteojos de lectura si los usan. No se permiten celulares adentro."
+  },
+  {
+    question: "¿Se permiten celulares?",
+    answer: `No se podrán usar celulares dentro de la sala. El uso de aparatos electrónicos y herramientas externas están prohibidas. Es un momento propicio para aprovechar y dejar de lado la tecnología por un rato y así poder conectarnos con los demás miembros del equipo (nuestra familia, amigos, pareja o compañeros de trabajo).`
+  },
+  {
+    question: "¿A qué hora deberíamos llegar?",
+    answer: `Pedimos que todos los participantes sean puntuales para no comprometer el tiempo de juego dentro de la sala. Para poder ingresar a la habitación temática y comenzar a jugar, todos los participantes deben estar presentes. Al llegar serán recibidos por el equipo de Escape Room Nueva Cordoba y se les darán las instrucciones necesarias para comenzar la actividad. Les recordamos que una vez que ingresen a la habitación se cerrará para dar comienzo al juego, por lo tanto si algún miembro del equipo no llega en horario, no podrá participar.`
+  },
+  {
+    question: '¿Qué pasa si no salimos en 60 minutos?',
+    answer: `Cada solución de los desafíos dentro del cuarto es emocionante y conseguir escapar es un gran motivo de festejo. Algunos grupos no logran escapar, pero eso no les impide tener una hora de diversión y trabajo en equipo. En caso de no salir antes de que el reloj llegue a 0, anunciaremos que el juego ha finalizado, abriremos la puerta y entraremos a explicarles los desafíos que quedaron por resolver para que no se vayan con ninguna duda y vean que todo era resoluble.`
+  }
+];
+---
+
+<section id="faq" class="py-24 bg-zinc-950 relative">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight mb-4 glitch-hover">
+        Preguntas <span class="text-brand">Frecuentes</span>
+      </h2>
+      <p class="text-zinc-400 text-lg">
+        Todo lo que necesitas saber antes de venir.
+      </p>
+    </div>
+
+    <div class="space-y-4" id="faq-container">
+      {faqs.map((faq, index) => (
+        <div class="faq-item group bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden transition-all duration-300 hover:border-brand/50 hover:shadow-lg hover:shadow-brand/5">
+          <button class="faq-button w-full flex items-center justify-between p-6 font-display font-semibold text-white hover:text-brand transition-colors text-left focus:outline-none">
+            <span class="pr-4">{faq.question}</span>
+            <span class="faq-icon shrink-0 transition-transform duration-300 text-brand">
+              <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </button>
+          <div class="faq-content grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
+            <div class="overflow-hidden">
+              <div class="px-6 pb-6 text-zinc-400 font-body leading-relaxed">
+                {faq.answer}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.faq-button');
+    
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        if (!item) return;
+        
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const isOpen = item.classList.contains('is-open');
+        
+        // Primero, cerramos todos los demás (comportamiento de acordeón clásico)
+        document.querySelectorAll('.faq-item').forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.classList.remove('is-open');
+            const otherContent = otherItem.querySelector('.faq-content');
+            const otherIcon = otherItem.querySelector('.faq-icon');
+            if (otherContent) {
+              otherContent.classList.remove('grid-rows-[1fr]', 'opacity-100');
+              otherContent.classList.add('grid-rows-[0fr]', 'opacity-0');
+            }
+            if (otherIcon) {
+              otherIcon.classList.remove('rotate-180');
+            }
+          }
+        });
+
+        // Toggle del ítem actual
+        if (isOpen) {
+          item.classList.remove('is-open');
+          content?.classList.remove('grid-rows-[1fr]', 'opacity-100');
+          content?.classList.add('grid-rows-[0fr]', 'opacity-0');
+          icon?.classList.remove('rotate-180');
+        } else {
+          item.classList.add('is-open');
+          content?.classList.remove('grid-rows-[0fr]', 'opacity-0');
+          content?.classList.add('grid-rows-[1fr]', 'opacity-100');
+          icon?.classList.add('rotate-180');
+        }
+      });
+    });
+  });
+</script>
