@@ -41,20 +41,20 @@ const audiences = [
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
       {audiences.map((item, index) => (
-        <div class={`bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-brand/50 hover:bg-zinc-900 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group cursor-pointer ${index === 3 ? 'lg:col-start-1 lg:col-end-2' : ''} ${index === 4 ? 'lg:col-start-2 lg:col-end-4' : ''}`}>
-          <div class="w-16 h-16 rounded-full bg-zinc-800/50 flex items-center justify-center text-brand mb-6 group-hover:scale-110 group-hover:bg-brand/10 transition-transform duration-300" set:html={item.icon} />
-          <h3 class="text-xl font-display font-semibold text-white mb-3 group-hover:text-brand transition-colors">{item.title}</h3>
+        <div tabindex="0" class={`bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 hover:border-brand/50 focus:border-brand/50 hover:bg-zinc-900 focus:bg-zinc-900 hover:-translate-y-1 focus:-translate-y-1 hover:shadow-xl focus:shadow-xl transition-all duration-300 group cursor-pointer outline-none ${index === 3 ? 'lg:col-start-1 lg:col-end-2' : ''} ${index === 4 ? 'lg:col-start-2 lg:col-end-4' : ''}`}>
+          <div class="w-16 h-16 rounded-full bg-zinc-800/50 flex items-center justify-center text-brand mb-6 group-hover:scale-110 group-focus:scale-110 group-hover:bg-brand/10 group-focus:bg-brand/10 transition-transform duration-300" set:html={item.icon} />
+          <h3 class="text-xl font-display font-semibold text-white mb-3 group-hover:text-brand group-focus:text-brand transition-colors">{item.title}</h3>
           
-          <div class="relative overflow-hidden transition-all duration-700 ease-in-out max-h-[3.1rem] group-hover:max-h-[300px]">
-            <p class="text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors">
+          <div class="relative overflow-hidden transition-all duration-700 ease-in-out max-h-[3.1rem] group-hover:max-h-[300px] group-focus:max-h-[300px]">
+            <p class="text-zinc-400 leading-relaxed group-hover:text-zinc-300 group-focus:text-zinc-300 transition-colors">
               {item.description}
             </p>
             <!-- Gradiente de desvanecimiento para ocultar el corte -->
-            <div class="absolute bottom-0 left-0 w-full h-6 bg-gradient-to-t from-zinc-900 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-full h-6 bg-gradient-to-t from-zinc-900 to-transparent opacity-100 group-hover:opacity-0 group-focus:opacity-0 transition-opacity duration-500 pointer-events-none"></div>
           </div>
           
-          <div class="mt-4 opacity-70 group-hover:opacity-100 transition-opacity">
-            <span class="text-xs font-bold text-brand uppercase tracking-wider group-hover:opacity-0 transition-opacity duration-300 block">Leer más...</span>
+          <div class="mt-4 opacity-70 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+            <span class="text-xs font-bold text-brand uppercase tracking-wider group-hover:opacity-0 group-focus:opacity-0 transition-opacity duration-300 block">Leer más...</span>
           </div>
         </div>
       ))}
