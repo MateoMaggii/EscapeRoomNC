@@ -59,7 +59,7 @@ const links = [
   </div>
 
   <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu" class="md:hidden fixed inset-x-0 top-20 bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800 flex-col items-center pt-8 space-y-6 hidden h-[calc(100vh-5rem)] overflow-y-auto pb-8 z-40">
+  <div id="mobile-menu" class="md:hidden fixed inset-x-0 top-20 bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800 flex flex-col items-center pt-8 space-y-6 h-[calc(100vh-5rem)] overflow-y-auto pb-8 z-40 transition-all duration-300 ease-in-out opacity-0 pointer-events-none -translate-y-8">
     {links.map((link) => (
       <a
         href={link.href}
@@ -88,7 +88,7 @@ const links = [
     } else {
       // Solo oculta si el menú móvil no está abierto
       const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenu?.classList.contains('hidden')) {
+      if (mobileMenu?.classList.contains('opacity-0')) {
         navbar?.classList.add('-translate-y-full', 'opacity-0');
         navbar?.classList.remove('translate-y-0', 'opacity-100');
       }
@@ -103,9 +103,23 @@ const links = [
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileLinks = document.querySelectorAll('.mobile-link');
 
+  const closeMenu = () => {
+    mobileMenu?.classList.add('opacity-0', 'pointer-events-none', '-translate-y-8');
+    mobileMenu?.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+  };
+
+  const toggleMenu = () => {
+    mobileMenu?.classList.toggle('opacity-0');
+    mobileMenu?.classList.toggle('pointer-events-none');
+    mobileMenu?.classList.toggle('-translate-y-8');
+    
+    mobileMenu?.classList.toggle('opacity-100');
+    mobileMenu?.classList.toggle('pointer-events-auto');
+    mobileMenu?.classList.toggle('translate-y-0');
+  };
+
   mobileMenuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
-    mobileMenu?.classList.toggle('flex');
+    toggleMenu();
     // Forzar que el navbar sea visible si abrimos el menú estando arriba
     navbar?.classList.remove('-translate-y-full', 'opacity-0');
     navbar?.classList.add('translate-y-0', 'opacity-100');
@@ -113,8 +127,7 @@ const links = [
 
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
-      mobileMenu?.classList.remove('flex');
+      closeMenu();
     });
   });
 </script>
